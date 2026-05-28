@@ -2,24 +2,258 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════
+   OBSIDIAN CHROME — Design System for Creonix Technologies
+   Deep brutalism × hyper-refined minimalism
+   ═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── SURFACES ────────────────────────────────── */
+  --void:        #000000;
+  --depth-1:     #060608;
+  --depth-2:     #0c0c0f;
+  --depth-3:     #111116;
+  --depth-4:     #1a1a22;
+  --depth-5:     #242430;
+
+  /* ── CHROMATIC ACCENTS ───────────────────────── */
+  --signal:      #e8ff47;
+  --signal-dim:  #c8df30;
+  --plasma:      #7c3aed;
+  --aurora:      #00d9ff;
+  --ember:       #ff6b35;
+  --ghost:       rgba(255,255,255,0.03);
+
+  /* ── TEXT ─────────────────────────────────────── */
+  --ink-1:       #fafafa;
+  --ink-2:       #a1a1aa;
+  --ink-3:       #52525b;
+  --ink-4:       #27272a;
+
+  /* ── BORDERS ──────────────────────────────────── */
+  --wire:        rgba(255,255,255,0.06);
+  --wire-lit:    rgba(255,255,255,0.12);
+  --wire-signal: rgba(232,255,71,0.25);
+
+  /* ── GLOWS ────────────────────────────────────── */
+  --glow-signal: 0 0 60px rgba(232,255,71,0.15), 0 0 120px rgba(232,255,71,0.08);
+  --glow-plasma: 0 0 60px rgba(124,58,237,0.2),  0 0 120px rgba(124,58,237,0.1);
+  --glow-aurora: 0 0 40px rgba(0,217,255,0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── BASE RESET ───────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--depth-1);
+  color: var(--ink-1);
+  font-family: 'Inter', var(--font-geist-sans), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
 }
 
+::selection {
+  background: rgba(232, 255, 71, 0.25);
+  color: var(--ink-1);
+}
+
+/* ── TYPOGRAPHY SCALE ─────────────────────────── */
+.display-hero {
+  font-family: var(--font-geist-sans), 'Inter', system-ui;
+  font-weight: 800;
+  font-size: clamp(48px, 8vw, 128px);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink-1);
+}
+
+.display-xl {
+  font-family: var(--font-geist-sans), 'Inter', system-ui;
+  font-weight: 700;
+  font-size: clamp(36px, 5vw, 88px);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+}
+
+.display-lg {
+  font-family: var(--font-geist-sans), 'Inter', system-ui;
+  font-weight: 700;
+  font-size: clamp(28px, 3.5vw, 56px);
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+}
+
+.body-lg {
+  font-family: 'Inter', system-ui;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+.body-md {
+  font-family: 'Inter', system-ui;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+.code {
+  font-family: 'JetBrains Mono', var(--font-geist-mono), monospace;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--aurora);
+}
+
+.label {
+  font-family: 'Inter', system-ui;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ── SCROLLBAR ────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--depth-1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ink-4);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-3);
+}
+
+/* ── GLASS SURFACES ───────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--wire);
+}
+
+.glass-lit {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--wire-lit);
+}
+
+/* ── GRADIENT BORDER ──────────────────────────── */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  position: relative;
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--gradient-angle),
+    var(--signal),
+    var(--plasma),
+    var(--aurora),
+    var(--signal)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 1.5px;
+  animation: gradient-rotate 4s linear infinite;
+}
+
+@keyframes gradient-rotate {
+  to { --gradient-angle: 360deg; }
+}
+
+/* ── SIGNAL GLOW PULSE ────────────────────────── */
+@keyframes signal-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(232,255,71,0.1); }
+  50%      { box-shadow: 0 0 40px rgba(232,255,71,0.25), 0 0 80px rgba(232,255,71,0.1); }
+}
+
+.pulse-signal {
+  animation: signal-pulse 2s ease-in-out infinite;
+}
+
+/* ── MARQUEE ──────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee {
+  animation: marquee 28s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ── ACCESSIBILITY ────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee { animation: none; }
+  .pulse-signal { animation: none; }
+}
+
+/* ── SKIP TO CONTENT ──────────────────────────── */
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  padding: 12px 24px;
+  background: var(--signal);
+  color: var(--void);
+  font-weight: 700;
+  border-radius: 8px;
+  transition: top 0.2s;
+}
+
+.skip-to-content:focus {
+  top: 16px;
+}
+
+/* ── UTILITY ──────────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
